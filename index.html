@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="IDA SMCH">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22IDA%20SMCH%2026%E2%80%9327%22%2C%22short_name%22%3A%22IDA%20SMCH%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%23ffffff%22%7D">
+    <title>IDA, SMCH 26–27</title>
+
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        bengali: ['Noto Serif Bengali', 'serif']
+                    },
+                    colors: {
+                        editorial: {
+                            bg: '#FFFFFF',
+                            card: '#FFFFFF',
+                            border: '#E0DBD3',
+                            borderDark: '#D6D1C9',
+                            text: '#2B3440',
+                            muted: '#6B7280',
+                            accent: '#2B3440'
+                        },
+                        matte: {
+                            slate: '#2B3440',
+                            slateHover: '#3D4856',
+                            sage: '#4A6B5D',
+                            sageSoft: '#EEF3F0',
+                            sageBorder: '#D1DDD7',
+                            sand: '#F4F2EE',
+                            sandDeep: '#EAE6DF',
+                            taupe: '#E0DBD3',
+                            taupeDark: '#D6D1C9',
+                            terracotta: '#9B5B53',
+                            terracottaSoft: '#F9F2F1',
+                            terracottaBorder: '#E8D5D2'
+                        }
+                    },
+                    boxShadow: {
+                        'app': '0 1px 2px rgba(43,52,64,0.03), 0 8px 24px -12px rgba(43,52,64,0.06)',
+                        'bar': '0 -4px 24px rgba(43,52,64,0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- jsPDF Engine (v2.5.1) for Poor Fund Requisition -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        img, iframe, svg {
+            max-width: 100%;
+        }
+        body {
+            background-color: #FAF9F7;
+            background-image:
+                radial-gradient(ellipse 90% 50% at 12% -10%, rgba(74, 107, 93, 0.09), transparent 60%),
+                radial-gradient(ellipse 70% 45% at 92% -4%, rgba(43, 52, 64, 0.055), transparent 58%),
+                radial-gradient(ellipse 60% 40% at 50% 100%, rgba(74, 107, 93, 0.04), transparent 60%);
+            color: #1F2732;
+            overscroll-behavior-y: none;
+            padding-bottom: env(safe-area-inset-bottom);
+            overflow-x: hidden;
+            text-align: left;
+        }
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        select, input, textarea {
+            text-align: left;
+        }
+        .glass-header {
+            backdrop-filter: blur(22px) saturate(135%);
+            -webkit-backdrop-filter: blur(22px) saturate(135%);
+            padding-top: env(safe-area-inset-top);
+        }
+        .glass-tabbar {
+            backdrop-filter: blur(22px) saturate(135%);
+            -webkit-backdrop-filter: blur(22px) saturate(135%);
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+        .glass-surface {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .grayscale-map {
+            filter: grayscale(100%) contrast(102%) opacity(0.88);
+            transition: filter 0.4s ease;
+        }
+        .grayscale-map:hover {
+            filter: grayscale(0%) opacity(1);
+        }
+        .page-content {
+            animation: appFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes appFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(214, 209, 201, 0.8);
+            border-radius: 9999px;
+        }
+
+        /* Native-like select chevron inside Requisition segment */
+        #page-requisition select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.9rem center;
+            background-size: 0.95rem;
+            padding-right: 2.5rem !important;
+        }
+        #page-requisition input[type=number]::-webkit-inner-spin-button,
+        #page-requisition input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        #page-requisition input[type=number] {
+            -moz-appearance: textfield;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        .toast-active {
+            animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .row-enter {
+            animation: fadeSlide 0.2s ease-out forwards;
+        }
+        .pb-safe {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+
+        /* Overlay & Sheet Animations */
+        .app-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
+        }
+        .app-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .app-sheet {
+            transform: translateY(20px) scale(0.985);
+            opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+        }
+        .app-overlay.is-open .app-sheet {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .app-card {
+            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+        }
+        .app-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 38px -18px rgba(31, 39, 50, 0.16), 0 4px 12px -4px rgba(74, 107, 93, 0.08);
+        }
+        .app-card:active {
+            transform: scale(0.985);
+        }
+        .sheet-handle {
+            width: 36px;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(156, 163, 175, 0.4);
+        }
+        @media (display-mode: standalone) {
+            body {
+                user-select: none;
+                -webkit-user-select: none;
+            }
+            input, textarea, select {
+                user-select: text;
+                -webkit-user-select: text;
+            }
+        }
+    </style>
+</head>
+<body class="text-matte-slate font-sans min-h-screen flex flex-col antialiased selection:bg-matte-sage selection:text-white">
+
+    <!-- FLOATING APP TOP BAR -->
+    <header class="sticky top-0 z-40 w-full border-b border-matte-taupe/60 bg-white/80 glass-header select-none shadow-[0_1px_0_rgba(255,255,255,0.6),0_8px_24px_-16px_rgba(31,39,50,0.08)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
+
+            <!-- Brand Logo & Session Title -->
+            <button type="button" onclick="navigateTo('home')" class="group text-left focus:outline-none flex items-center gap-3 active:scale-[0.98] transition-transform min-w-0">
+                <div class="w-9 h-9 md:w-10 md:h-10 aspect-square border border-matte-slate/90 rounded-xl flex items-center justify-center font-serif text-[11px] md:text-xs font-bold tracking-widest text-matte-slate bg-matte-sand/80 shadow-xs group-hover:bg-matte-slate group-hover:text-white transition-colors shrink-0">
+                    IDA
+                </div>
+                <div class="border-l border-matte-taupeDark pl-3 py-0.5 min-w-0">
+                    <span class="block font-serif text-xs sm:text-sm font-semibold tracking-wider text-matte-slate uppercase leading-tight truncate">Intern Doctor's Association</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-widest text-editorial-muted font-mono uppercase block truncate">DR. OMAR - DR. TAREQ PANEL</span>
+                </div>
+            </button>
+
+            <!-- Navigation Links (Desktop Pill Bar) -->
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full border border-matte-taupe/90 bg-matte-sand/75 shadow-xs font-medium text-xs tracking-wider uppercase shrink-0">
+                <button type="button" onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-full transition-all duration-200 text-editorial-muted hover:text-matte-slate">Home</button>
+                <button type="button" onclick="navigateTo('executive')" id="nav-executive" class="nav-btn px-4 py-2 rounded-full transition-all duration-200 text-editorial-muted hover:text-matte-slate">Committee</button>
+                <button type="button" onclick="navigateTo('requisition')" id="nav-requisition" class="nav-btn px-4 py-2 rounded-full transition-all duration-200 text-editorial-muted hover:text-matte-slate inline-flex items-center gap-1.5">
+                    <span>Requisition</span>
+                </button>
+                <button type="button" onclick="navigateTo('about')" id="nav-about" class="nav-btn px-4 py-2 rounded-full transition-all duration-200 text-editorial-muted hover:text-matte-slate">About</button>
+            </nav>
+
+            <!-- Mobile Status Pill -->
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="flex md:hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-matte-sageSoft border border-matte-sageBorder text-[9px] font-mono tracking-widest uppercase text-matte-sage shadow-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-matte-sage"></span>
+                    26–27
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP VIEWPORT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-6 pb-28 md:py-12">
+
+        <!-- ================= SECTION 1: HOME HUB (ASYMMETRIC 12-COL HERO) ================= -->
+        <section id="page-home" class="page-content space-y-8 md:space-y-12">
+            <!-- Asymmetric Hero Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Left Column: Hero Narrative (8 cols) -->
+                <div class="lg:col-span-8 relative overflow-hidden p-6 sm:p-10 md:p-12 border border-matte-taupe/90 bg-white rounded-3xl shadow-app flex flex-col justify-between gap-8">
+                    <div class="space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="space-y-2.5">
+                                <p class="font-bengali text-lg sm:text-2xl text-matte-slate/85 tracking-wider">
+                                    বিসমিল্লাহির রহমানির রহিম
+                                </p>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 border border-matte-sageBorder text-[10px] uppercase tracking-widest font-mono text-matte-sage rounded-full bg-matte-sageSoft/90">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-matte-sage"></span>
+                                    Official Portal
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 border-l-2 border-matte-sage/50 pl-4 sm:pl-5">
+                            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-matte-slate font-bold">
+                                Intern Doctors Association
+                            </h1>
+                            <p class="prose-justify text-sm sm:text-base lg:text-lg font-light tracking-wide text-editorial-muted leading-relaxed max-w-2xl">
+                                Southern Medical College &amp; Hospital — Standardizing clinical excellence, safeguarding physician welfare, and providing direct humanitarian aid to underprivileged patients.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+                        <button type="button" onclick="navigateTo('requisition', null, 'form')" class="px-6 py-3.5 bg-matte-slate text-white text-xs tracking-widest uppercase font-semibold hover:bg-matte-slateHover active:scale-[0.98] transition-all flex items-center justify-center gap-3 rounded-2xl shadow-sm select-none">
+                            <i class="fas fa-file-medical text-xs"></i>
+                            <span>Poor Fund Requisition</span>
+                        </button>
+
+                        <button type="button" onclick="navigateTo('executive')" class="px-6 py-3.5 border border-matte-taupe text-matte-slate bg-matte-sand/85 text-xs tracking-widest uppercase font-semibold hover:border-matte-slate hover:bg-matte-sandDeep active:scale-[0.98] transition-all flex items-center justify-center gap-3 rounded-2xl select-none">
+                            <span>Committee &amp; Directory</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Session Overview Card Stack (4 cols) -->
+                <div class="lg:col-span-4 flex flex-col gap-3.5 sm:gap-4 justify-between">
+                    <div class="p-6 border border-matte-taupe/90 bg-white rounded-3xl shadow-app flex-1 flex flex-col justify-between gap-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Session Overview</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-matte-sageSoft border border-matte-sageBorder text-[10px] font-mono uppercase tracking-wider text-matte-sage font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-matte-sage"></span>Active
+                            </span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 rounded-2xl bg-matte-sand/65 border border-matte-taupe/80">
+                                <div>
+                                    <p class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Registered Interns</p>
+                                    <p class="text-xs text-editorial-muted/80 mt-0.5">Total Members</p>
+                                </div>
+                                <span class="font-serif text-3xl font-bold text-matte-slate tabular-nums">35</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 rounded-2xl bg-matte-sand/65 border border-matte-taupe/80">
+                                <div>
+                                    <p class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Executive Committee</p>
+                                    <p class="text-xs text-editorial-muted/80 mt-0.5">Total Members</p>
+                                </div>
+                                <span class="font-serif text-3xl font-bold text-matte-slate tabular-nums">17</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subtle Saved Draft Banner -->
+                    <div id="draftBanner" class="hidden items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-matte-sand border border-matte-taupe shadow-xs text-xs">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-white border border-matte-taupe flex items-center justify-center text-matte-slate shrink-0">
+                                <i class="fas fa-pen-to-square text-xs"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <span class="block text-matte-slate font-semibold truncate">Saved Draft Available</span>
+                                <span class="block text-[10px] text-editorial-muted">Pick up where you left off</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="navigateTo('requisition', null, 'form')" class="shrink-0 px-3 py-1.5 rounded-xl bg-matte-slate text-white font-mono text-[10px] uppercase tracking-wider font-semibold hover:bg-matte-slateHover transition-colors">Resume</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Mission Cards -->
+            <div class="space-y-3.5">
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Core Pillars</span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-matte-sage hidden sm:inline">SMCH • Chattogram</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="app-card p-6 sm:p-7 border border-matte-taupe/90 bg-white space-y-4 rounded-3xl shadow-app hover:border-matte-slate/45">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-matte-sand border border-matte-taupe flex items-center justify-center text-matte-slate">
+                                <i class="fas fa-user-doctor text-sm"></i>
+                            </div>
+                            <span class="font-mono text-xs font-semibold text-editorial-muted/70">01</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-lg font-semibold text-matte-slate">Clinical Leadership</h3>
+                            <p class="prose-justify text-xs text-editorial-muted leading-relaxed tracking-wide">
+                                Sustaining high clinical governance standards, duty rotas, and inter-departmental cooperation across all medical and surgical wards.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="app-card p-6 sm:p-7 border border-matte-taupe/90 bg-white space-y-4 rounded-3xl shadow-app hover:border-matte-sageBorder">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-matte-sageSoft border border-matte-sageBorder flex items-center justify-center text-matte-sage">
+                                <i class="fas fa-hand-holding-medical text-sm"></i>
+                            </div>
+                            <span class="font-mono text-xs font-semibold text-matte-sage/70">02</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-lg font-semibold text-matte-slate">Patient Relief Fund</h3>
+                            <p class="prose-justify text-xs text-editorial-muted leading-relaxed tracking-wide">
+                                Administering transparent, fast-track financial assistance for destitute patients requiring essential medicine, lab diagnostics, or procedure waivers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="app-card p-6 sm:p-7 border border-matte-taupe/90 bg-white space-y-4 rounded-3xl shadow-app hover:border-matte-slate/45">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-matte-sand border border-matte-taupe flex items-center justify-center text-matte-slate">
+                                <i class="fas fa-shield-halved text-sm"></i>
+                            </div>
+                            <span class="font-mono text-xs font-semibold text-editorial-muted/70">03</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-lg font-semibold text-matte-slate">Intern Welfare</h3>
+                            <p class="prose-justify text-xs text-editorial-muted leading-relaxed tracking-wide">
+                                Representing the operational rights, safety, continuous medical education, and professional solidarity of intern doctors at SMCH.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: EXECUTIVE COMMITTEE & INTERN DIRECTORY ================= -->
+        <section id="page-executive" class="page-content hidden space-y-6 md:space-y-9">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-matte-taupe pb-6">
+                <div class="space-y-1">
+                    <span class="text-[10px] font-mono tracking-widest uppercase text-matte-sage">Overview</span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-matte-slate">Executive Committee </h2>
+                    <p class="text-xs text-editorial-muted tracking-wide">Session 2026–2027</p>
+                </div>
+
+                <!-- Segmented Switch between Roster & Intern Directory -->
+                <div class="grid grid-cols-2 p-1 rounded-2xl border border-matte-taupe bg-matte-sand/85 shadow-xs w-full md:w-auto">
+                    <button type="button" id="subtab-roster" onclick="switchExecutiveSubtab('roster')" class="px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-semibold bg-matte-slate text-white transition-all">
+                        Executive (17)
+                    </button>
+                    <button type="button" id="subtab-directory" onclick="switchExecutiveSubtab('directory')" class="px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-medium text-editorial-muted hover:text-matte-slate transition-all">
+                        Interns (34)
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW A: EXECUTIVE ROSTER -->
+            <div id="execSubtabRoster" class="space-y-5">
+                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <p class="text-xs text-editorial-muted">Tap any card to inspect.</p>
+                    <div class="relative sm:w-72 shrink-0">
+                        <i class="fas fa-search text-xs text-editorial-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="search" id="execSearchInput" placeholder="Search officer or role..." class="w-full min-h-[42px] pl-9 pr-3.5 py-2 rounded-xl border border-matte-taupe bg-matte-sand/60 text-xs text-matte-slate focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <div id="execGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: INTERN DIRECTORY (34 PHYSICIANS) -->
+            <div id="execSubtabDirectory" class="hidden space-y-5">
+                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white border border-matte-taupe/90 rounded-2xl p-4 shadow-app">
+                    <div class="relative flex-1">
+                        <i class="fas fa-search text-xs text-editorial-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="search" id="internSearchInput" placeholder="Search 34 interns by name, BMDC, blood group, or phone..." class="w-full min-h-[42px] pl-9 pr-3.5 py-2 rounded-xl border border-matte-taupe bg-matte-sand/60 text-xs sm:text-sm text-matte-slate focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white transition-all">
+                    </div>
+                    <button type="button" id="togglePinnedOnlyBtn" class="min-h-[42px] px-4 py-2 rounded-xl border border-matte-taupe bg-matte-sand text-xs font-mono uppercase tracking-wider font-semibold text-matte-slate hover:border-matte-slate hover:bg-matte-sandDeep flex items-center justify-center gap-2 transition-colors">
+                        <i class="far fa-bookmark"></i>
+                        <span>Pinned (<span id="pinnedCountLabel">0</span>)</span>
+                    </button>
+                </div>
+
+                <div id="internDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: ABOUT US ================= -->
+        <section id="page-about" class="page-content hidden space-y-6 md:space-y-10">
+            <div class="border-b border-matte-taupe pb-6 space-y-1">
+                <span class="text-[10px] font-mono tracking-widest uppercase text-matte-sage">Profile</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-matte-slate">About IDA 26–27</h2>
+                <p class="text-xs text-editorial-muted tracking-wide">Southern Medical College &amp; Hospital</p>
+            </div>
+
+            <!-- Metric Chips Bar -->
+            <div class="grid grid-cols-1 min-[360px]:grid-cols-3 gap-3 sm:gap-6">
+                <div class="p-4 sm:p-8 border border-matte-taupe/90 bg-matte-sand/60 text-center space-y-1 rounded-2xl shadow-xs">
+                    <span class="font-serif text-2xl sm:text-4xl font-bold text-matte-slate">35</span>
+                    <p class="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Interns</p>
+                </div>
+                <div class="p-4 sm:p-8 border border-matte-taupe/90 bg-matte-sand/60 text-center space-y-1 rounded-2xl shadow-xs">
+                    <span class="font-serif text-2xl sm:text-4xl font-bold text-matte-slate">17</span>
+                    <p class="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Executive</p>
+                </div>
+                <div class="p-4 sm:p-8 border border-matte-sageBorder bg-matte-sageSoft/75 text-center space-y-1 rounded-2xl shadow-xs">
+                    <span class="font-serif text-xl sm:text-4xl font-bold text-matte-sage">2026–27</span>
+                    <p class="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-matte-sage/85">Session</p>
+                </div>
+            </div>
+
+            <!-- Profile Overview & Embedded Google Map -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <!-- Text Narrative -->
+                <div class="p-6 sm:p-8 border border-matte-taupe/90 bg-white space-y-6 flex flex-col justify-between rounded-3xl shadow-app">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl border border-matte-taupe bg-matte-sand/70 p-2 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                                <img
+                                    src="ida-logo.png"
+                                    alt="Intern Doctors Association SMCH Official Logo"
+                                    class="w-full h-full object-contain"
+                                    onerror="this.outerHTML='<span class=\\'font-serif text-base font-bold tracking-widest text-matte-slate select-none\\'>IDA</span>'"
+                                >
+                            </div>
+                            <div class="min-w-0 space-y-0.5">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-matte-sage block">Official Emblem</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-matte-slate leading-tight">Mission &amp; Purpose</h3>
+                            </div>
+                        </div>
+                        <p class="prose-justify text-xs sm:text-sm text-editorial-muted leading-relaxed tracking-wide">
+                            The Intern Doctors Association (IDA 2026–2027) represents the unified voice and official administrative body for intern doctors serving at Southern Medical College &amp; Hospital. Our committee coordinates clinical schedules, champions doctor safety, and manages humanitarian relief programs for impoverished patients across all hospital wards.
+                        </p>
+                    </div>
+
+                    <div class="pt-5 border-t border-matte-taupe space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted block mb-1">Hospital Address</span>
+                                <p id="hospitalAddressText" class="text-xs text-matte-slate font-medium leading-relaxed">
+                                    Southern Medical College &amp; Hospital, East Nasirabad, Khulshi, Chattogram 4209, Bangladesh
+                                </p>
+                            </div>
+                            <button type="button" onclick="copyHospitalAddress()" class="shrink-0 px-3 py-2 rounded-xl border border-matte-taupe bg-matte-sand text-[10px] font-mono uppercase tracking-wider font-semibold text-matte-slate hover:border-matte-slate hover:bg-matte-sandDeep active:scale-95 transition-all">
+                                <i class="far fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="https://facebook.com/ida.smch.ctg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-5 py-3 border border-matte-taupe rounded-2xl text-xs uppercase font-semibold tracking-widest text-matte-slate bg-matte-sand/85 hover:border-matte-slate hover:bg-matte-sandDeep active:scale-[0.98] transition-all shadow-xs select-none">
+                                <i class="fab fa-facebook-f text-xs"></i>
+                                <span>Official Facebook Page</span>
+                            </a>
+                            <button type="button" onclick="navigateTo('requisition', null, 'form')" class="inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-matte-slate text-white rounded-2xl text-xs uppercase font-semibold tracking-widest hover:bg-matte-slateHover active:scale-[0.98] transition-all shadow-sm select-none">
+                                <i class="fas fa-file-pdf text-xs"></i>
+                                <span>Open Requisition</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Embedded Google Map -->
+                <div class="border border-matte-taupe/90 bg-matte-sand/40 p-2 overflow-hidden min-h-[280px] rounded-3xl shadow-app">
+                    <iframe
+                        title="Southern Medical College & Hospital Location Map"
+                        class="w-full h-full grayscale-map border-0 min-h-[264px] rounded-2xl"
+                        loading="lazy"
+                        allowfullscreen
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.87328901248!2d91.81525417598858!2d22.35841024078864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd88e7a0f7e4d%3A0xb3cf2a0d1b32b90d!2sSouthern%20Medical%20College%20%26%20Hospital!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Mobile Footer Credit -->
+            <p class="md:hidden text-center text-[10px] font-mono text-editorial-muted uppercase tracking-widest pt-2">
+                IDA SMCH 26–27 • © Battery_Low
+            </p>
+        </section>
+
+        <!-- ================= SECTION 4: REQUISITION (MAIN FLOW) ================= -->
+        <section id="page-requisition" class="page-content hidden space-y-6 md:space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-matte-taupe pb-6">
+                <div class="space-y-1">
+                    <span class="text-[10px] font-mono tracking-widest uppercase text-matte-sage">Poor Fund Workspace</span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-matte-slate">Patient Aid Requisition</h2>
+                    <p class="text-xs text-editorial-muted tracking-wide">IDA SMCH 26–27 • Official Requisition Form</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-2 bg-matte-sageSoft/70 border border-matte-sageBorder rounded-full px-3.5 py-2 shadow-sm">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-matte-sage">Completion</span>
+                        <div class="w-16 h-1.5 bg-white rounded-full overflow-hidden border border-matte-sageBorder">
+                            <div id="progressBar" class="h-full bg-matte-sage rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+                        </div>
+                        <span id="progressPercent" class="text-[11px] font-mono font-semibold text-matte-sage tabular-nums">0%</span>
+                        <span id="progressTextDesktop" class="hidden sm:inline text-[11px] text-matte-sage/80 tabular-nums">(0/8)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 1: REQUISITION FORM -->
+            <div id="pfViewForm" class="space-y-5">
+                <!-- Mobile Collapsible Live Summary Banner -->
+                <div class="lg:hidden">
+                    <button type="button" id="mobileSummaryToggle" class="w-full flex items-center justify-between gap-3 bg-white border border-matte-taupe rounded-2xl px-4 py-3 shadow-app active:scale-[0.99] transition-transform">
+                        <div class="flex items-center gap-3 min-w-0 text-left">
+                            <div class="w-9 h-9 rounded-xl bg-matte-sageSoft border border-matte-sageBorder flex items-center justify-center text-matte-sage shrink-0">
+                                <i class="fas fa-receipt text-xs"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Live Requisition Summary</p>
+                                <p id="mobileSummarySubtitle" class="text-xs font-semibold text-matte-slate truncate">No patient entered yet</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <span id="mobileSummaryAmount" class="text-xs font-mono font-bold text-matte-slate bg-matte-sand px-2.5 py-1 rounded-lg border border-matte-taupe">৳ 0</span>
+                            <i id="mobileSummaryChevron" class="fas fa-chevron-down text-xs text-editorial-muted transition-transform duration-200"></i>
+                        </div>
+                    </button>
+                    <div id="mobileSummaryDrawer" class="hidden mt-2 bg-white border border-matte-taupe rounded-2xl p-4 shadow-app space-y-3 text-xs">
+                        <div class="flex justify-between items-start gap-2 pb-2.5 border-b border-matte-taupe">
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted block">Ref No.</span>
+                                <span id="mPrevRef" class="font-mono font-semibold text-matte-slate text-[11px]">IDA-SMCH-PF-—</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted block">Date</span>
+                                <span id="mPrevDate" class="font-mono text-matte-slate/80 text-[11px]">—</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 text-[11px]">
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-editorial-muted block">Doctor</span>
+                                <span id="mPrevDoctor" class="font-medium text-matte-slate">—</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-editorial-muted block">Department</span>
+                                <span id="mPrevDept" class="font-medium text-matte-slate">—</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-editorial-muted block">Category</span>
+                                <span id="mPrevCategory" class="font-medium text-matte-slate">—</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-editorial-muted block">Bed / Reg</span>
+                                <span id="mPrevRegBed" class="font-medium text-matte-slate">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                    <!-- LEFT COLUMN: REQUISITION FORM -->
+                    <div class="lg:col-span-7 xl:col-span-8">
+                        <form id="requisitionForm" onsubmit="generatePDFRequisition(event)" class="space-y-5">
+
+                            <!-- SECTION 01: RECOMMENDING PHYSICIAN -->
+                            <section class="bg-white border border-matte-taupe rounded-3xl p-5 sm:p-6 shadow-app space-y-4">
+                                <div class="flex items-center gap-3 pb-3 border-b border-matte-taupe/70">
+                                    <span class="w-8 h-8 rounded-xl bg-matte-slate text-white text-[11px] font-mono font-semibold flex items-center justify-center shrink-0">01</span>
+                                    <div>
+                                        <h3 class="text-sm font-semibold text-matte-slate">Recommending Physician</h3>
+                                        <p class="text-[11px] text-editorial-muted">Select the intern doctor endorsing this aid request</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="reqInternSelect" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                        Recommending Intern Physician *
+                                    </label>
+                                    <select id="reqInternSelect" required class="w-full min-h-[46px] px-4 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                        <option value="">Select Recommending Doctor...</option>
+                                    </select>
+                                </div>
+                            </section>
+
+                            <!-- SECTION 02: PATIENT PARTICULARS -->
+                            <section class="bg-white border border-matte-taupe rounded-3xl p-5 sm:p-6 shadow-app space-y-5">
+                                <div class="flex items-center gap-3 pb-3 border-b border-matte-taupe/70">
+                                    <span class="w-8 h-8 rounded-xl bg-matte-slate text-white text-[11px] font-mono font-semibold flex items-center justify-center shrink-0">02</span>
+                                    <div>
+                                        <h3 class="text-sm font-semibold text-matte-slate">Patient Particulars</h3>
+                                        <p class="text-[11px] text-editorial-muted">Provide necessary details for patient verification</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <label for="reqDepartment" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                            Department *
+                                        </label>
+                                        <select id="reqDepartment" required class="w-full min-h-[46px] px-4 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                            <option value="">Select Department...</option>
+                                            <option value="Internal Medicine">Internal Medicine</option>
+                                            <option value="General Surgery">General Surgery</option>
+                                            <option value="Paediatrics">Paediatrics</option>
+                                            <option value="Obstetrics & Gynaecology">Obstetrics &amp; Gynaecology</option>
+                                            <option value="Orthopaedics">Orthopaedics</option>
+                                            <option value="ENT & HNS">ENT &amp; HNS</option>
+                                            <option value="CCU/ICU/HDU">CCU/ICU/HDU</option>
+                                            <option value="Emergency">Emergency</option>
+                                        </select>
+                                    </div>
+
+                                    <div id="paedsSubBox" class="hidden row-enter bg-matte-sageSoft/70 border border-matte-sageBorder rounded-2xl p-3.5 sm:px-4">
+                                        <label for="reqNicu" class="flex items-center justify-between gap-3 cursor-pointer select-none">
+                                            <div class="flex items-center gap-3 min-w-0">
+                                                <span class="w-8 h-8 rounded-xl bg-white border border-matte-sageBorder flex items-center justify-center text-matte-sage shrink-0">
+                                                    <i class="fas fa-baby text-xs"></i>
+                                                </span>
+                                                <div class="min-w-0">
+                                                    <span class="block text-xs font-semibold text-matte-slate">NICU Admission</span>
+                                                    <span class="block text-[11px] text-editorial-muted">Prefix changes from <span class="font-mono font-semibold text-matte-slate">P-</span> to <span class="font-mono font-semibold text-matte-sage">NICU-</span></span>
+                                                </div>
+                                            </div>
+                                            <span class="relative inline-flex items-center shrink-0">
+                                                <input type="checkbox" id="reqNicu" class="sr-only peer">
+                                                <span class="w-11 h-6 bg-matte-taupeDark rounded-full peer-checked:bg-matte-sage transition-colors"></span>
+                                                <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform peer-checked:translate-x-5"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div id="gynaeSubBox" class="hidden row-enter bg-matte-sand border border-matte-taupe rounded-2xl p-3.5 sm:px-4 space-y-2.5">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-8 h-8 rounded-xl bg-white border border-matte-taupe flex items-center justify-center text-matte-slate shrink-0">
+                                                <i class="fas fa-stethoscope text-xs"></i>
+                                            </span>
+                                            <div>
+                                                <span class="block text-xs font-semibold text-matte-slate">Unit / Sub-department</span>
+                                                <span class="block text-[11px] text-editorial-muted">Select Gynae or Obs for the Bed No prefix</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-1 p-1 bg-matte-sandDeep border border-matte-taupe rounded-xl min-h-[42px]" role="radiogroup" aria-label="Gynae or Obs">
+                                            <button type="button" data-gynae-sub="Gynae" class="gynae-pill rounded-lg text-xs font-semibold bg-white text-matte-slate shadow-sm transition-all active:scale-95">
+                                                Gynae <span class="font-mono text-[10px] font-normal text-editorial-muted ml-1">(Gynae-)</span>
+                                            </button>
+                                            <button type="button" data-gynae-sub="Obs" class="gynae-pill rounded-lg text-xs font-medium text-editorial-muted transition-all hover:text-matte-slate active:scale-95">
+                                                Obs <span class="font-mono text-[10px] font-normal text-editorial-muted ml-1">(Obs-)</span>
+                                            </button>
+                                        </div>
+                                        <input type="hidden" id="reqGynaeSub" value="Gynae">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                    <div class="sm:col-span-5">
+                                        <label for="reqPatientName" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                            Patient Name *
+                                        </label>
+                                        <input type="text" id="reqPatientName" required placeholder="Enter full patient name" class="w-full min-h-[46px] px-4 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                    </div>
+
+                                    <div class="grid grid-cols-2 sm:contents gap-3">
+                                        <div class="sm:col-span-3">
+                                            <label for="reqRegNo" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                                Reg No *
+                                            </label>
+                                            <input type="text" id="reqRegNo" required placeholder="REG-9942" class="w-full min-h-[46px] px-3.5 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                        </div>
+                                        <div class="sm:col-span-4">
+                                            <label for="reqBedNo" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                                Bed No *
+                                            </label>
+                                            <div class="flex items-stretch w-full min-h-[46px] border border-matte-taupe bg-matte-sand/60 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-matte-slate/10 focus-within:border-matte-slate focus-within:bg-white transition-all">
+                                                <span id="bedPrefixBadge" class="hidden items-center px-2.5 sm:px-3 bg-matte-slate text-white text-[11px] font-mono font-semibold tracking-tight select-none whitespace-nowrap shrink-0"></span>
+                                                <input type="text" id="reqBedNo" required pattern=".*\S.*" maxlength="20" placeholder="e.g. 14" class="w-full min-w-0 px-3 py-3 bg-transparent text-matte-slate text-xs sm:text-sm font-mono focus:outline-none">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                                    <div class="sm:col-span-7">
+                                        <label class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                            Age * <span class="normal-case tracking-normal text-editorial-muted/70">(years, months or days)</span>
+                                        </label>
+                                        <div class="grid grid-cols-3 gap-2.5">
+                                            <div class="relative">
+                                                <input type="number" id="reqAge" min="0" max="150" step="1" placeholder="0" aria-label="Age in years" class="w-full min-h-[46px] pl-3.5 pr-9 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono uppercase text-editorial-muted pointer-events-none">YR</span>
+                                            </div>
+                                            <div class="relative">
+                                                <input type="number" id="reqAgeMonths" min="0" max="11" step="1" placeholder="0" aria-label="Age in months" class="w-full min-h-[46px] pl-3.5 pr-9 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono uppercase text-editorial-muted pointer-events-none">MO</span>
+                                            </div>
+                                            <div class="relative">
+                                                <input type="number" id="reqAgeDays" min="0" max="30" step="1" placeholder="0" aria-label="Age in days" class="w-full min-h-[46px] pl-3.5 pr-9 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono uppercase text-editorial-muted pointer-events-none">DY</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-5">
+                                        <label for="reqSex" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                            Sex *
+                                        </label>
+                                        <div class="grid grid-cols-2 gap-1 p-1 bg-matte-sand border border-matte-taupe rounded-xl min-h-[46px]" role="radiogroup" aria-label="Sex">
+                                            <button type="button" data-sex="Male" class="sex-pill rounded-lg text-xs font-medium text-editorial-muted transition-all hover:text-matte-slate active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed">Male</button>
+                                            <button type="button" data-sex="Female" class="sex-pill rounded-lg text-xs font-medium text-editorial-muted transition-all hover:text-matte-slate active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed">Female</button>
+                                        </div>
+                                        <p id="sexLockNote" class="hidden mt-1.5 text-[10px] font-mono text-matte-sage flex items-center gap-1.5">
+                                            <i class="fas fa-lock text-[9px]"></i>
+                                            <span>Locked to Female for Gynae &amp; Obs</span>
+                                        </p>
+                                        <select id="reqSex" required tabindex="-1" class="sr-only" aria-hidden="true">
+                                            <option value="">Select Sex...</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- SECTION 03: AID ASSISTANCE & DETAILS -->
+                            <section class="bg-white border border-matte-taupe rounded-3xl p-5 sm:p-6 shadow-app space-y-5">
+                                <div class="flex items-center gap-3 pb-3 border-b border-matte-taupe/70">
+                                    <span class="w-8 h-8 rounded-xl bg-matte-slate text-white text-[11px] font-mono font-semibold flex items-center justify-center shrink-0">03</span>
+                                    <div>
+                                        <h3 class="text-sm font-semibold text-matte-slate">Aid Assistance &amp; Details</h3>
+                                        <p class="text-[11px] text-editorial-muted">Select category, specify amount, and add clinical notes</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="reqCategory" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                            Fund Category *
+                                        </label>
+                                        <select id="reqCategory" required class="w-full min-h-[46px] px-4 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                            <option value="">Select Category...</option>
+                                            <option value="Medicine & Supplies">Medicine &amp; Supplies</option>
+                                            <option value="Lab Tests & Imaging">Lab Tests &amp; Imaging</option>
+                                            <option value="Hospital Bills & Charges">Hospital Bills</option>
+                                            <option value="Emergency Surgical Relief">Emergency Relief</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-2">
+                                            <label for="reqAmount" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted">
+                                                Requested Amount (BDT) *
+                                            </label>
+                                            <span id="amountPreview" class="text-[11px] font-mono font-semibold text-matte-sage">৳ 0 /-</span>
+                                        </div>
+                                        <div class="relative">
+                                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-editorial-muted pointer-events-none">৳</span>
+                                            <input type="number" id="reqAmount" required min="1" placeholder="4500" class="w-full min-h-[46px] pl-9 pr-4 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <fieldset id="medicineBox" disabled class="hidden border border-matte-taupe bg-matte-sand/60 rounded-2xl p-4 sm:p-5 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <legend class="font-mono uppercase tracking-widest text-[10px] font-semibold text-matte-slate flex items-center gap-2">
+                                            <i class="fas fa-pills text-matte-sage"></i>
+                                            <span>Medicines List *</span>
+                                            <span id="medCountBadge" class="bg-matte-slate text-white text-[9px] px-1.5 py-0.5 rounded-md tabular-nums">0/10</span>
+                                        </legend>
+                                        <button type="button" id="addMedicine" class="inline-flex items-center gap-1.5 text-xs font-semibold text-matte-slate bg-white border border-matte-taupe hover:border-matte-slate px-3 py-1.5 rounded-lg transition-colors active:scale-95">
+                                            <i class="fas fa-plus text-[10px]"></i>
+                                            <span>Add Item</span>
+                                        </button>
+                                    </div>
+                                    <div id="medicineRows" class="space-y-3"></div>
+                                </fieldset>
+
+                                <template id="medicineTemplate">
+                                    <div class="medicine-row row-enter bg-white border border-matte-taupe rounded-xl p-3.5 space-y-2.5 shadow-sm">
+                                        <div class="flex items-center justify-between">
+                                            <span class="med-index inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-matte-slate bg-matte-sand px-2 py-0.5 rounded-md">#1</span>
+                                            <button type="button" class="med-remove inline-flex items-center gap-1 text-[11px] font-medium text-matte-terracotta hover:bg-matte-terracottaSoft transition-colors px-2 py-1 rounded-md">
+                                                <i class="fas fa-trash-can text-[10px]"></i>
+                                                <span>Remove</span>
+                                            </button>
+                                        </div>
+                                        <div class="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5">
+                                            <select required aria-label="Type" class="med-type min-h-[44px] px-3 py-2.5 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs rounded-xl w-full focus:outline-none focus:border-matte-slate focus:bg-white">
+                                                <option value="">Type...</option>
+                                                <option>Capsule</option>
+                                                <option>Tablet</option>
+                                                <option>Injection</option>
+                                                <option>Infusion</option>
+                                                <option>Suppository</option>
+                                                <option>Syrup</option>
+                                                <option>Suspension</option>
+                                            </select>
+                                            <select required aria-label="Quantity" class="med-qty min-h-[44px] px-3 py-2.5 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs rounded-xl w-full focus:outline-none focus:border-matte-slate focus:bg-white">
+                                                <option value="">Quantity...</option>
+                                                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                                                <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+                                            </select>
+                                        </div>
+                                        <input type="text" required maxlength="60" aria-label="Medicine name and dose" placeholder="Name with dose, e.g. Ceftriaxone 1 g" class="med-name min-h-[44px] px-3.5 py-2.5 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs rounded-xl w-full focus:outline-none focus:border-matte-slate focus:bg-white">
+                                    </div>
+                                </template>
+
+                                <div>
+                                    <label for="reqPurpose" class="block font-mono uppercase tracking-widest text-[10px] text-editorial-muted mb-2">
+                                        Clinical Justification &amp; Details <span class="normal-case tracking-normal text-editorial-muted/70">(optional)</span>
+                                    </label>
+                                    <textarea id="reqPurpose" rows="3" placeholder="Brief explanation of patient financial condition and medical necessity..." class="w-full px-4 py-3 border border-matte-taupe bg-matte-sand/60 text-matte-slate text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-matte-slate/10 focus:border-matte-slate focus:bg-white rounded-xl transition-all resize-y"></textarea>
+                                </div>
+                            </section>
+
+                            <!-- ACTION BAR -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-4 bg-white border border-matte-taupe rounded-2xl p-4 shadow-app">
+                                <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full sm:w-auto">
+                                    <button type="reset" class="min-h-[44px] px-5 py-2.5 border border-matte-taupe text-editorial-muted text-xs font-mono uppercase tracking-widest hover:border-matte-slate hover:text-matte-slate transition-colors rounded-xl active:scale-95 bg-matte-sand/40">
+                                        Clear
+                                    </button>
+                                    <button type="submit" id="submitBtnDesktop" class="flex-1 sm:flex-initial min-h-[44px] px-6 py-2.5 bg-matte-slate text-white text-xs font-mono uppercase tracking-widest font-semibold hover:bg-matte-slateHover transition-all flex items-center justify-center gap-2.5 rounded-xl shadow-sm active:scale-95">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span>Generate PDF</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- RIGHT COLUMN: STICKY LIVE REQUISITION PREVIEW (DESKTOP) -->
+                    <aside class="hidden lg:block lg:col-span-5 xl:col-span-4 sticky top-24">
+                        <div class="bg-white border border-matte-taupe rounded-3xl shadow-app overflow-hidden">
+                            <div class="bg-matte-slate text-white p-5 flex items-start justify-between gap-4">
+                                <div>
+                                    <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/60">Live Preview</p>
+                                    <h3 class="font-serif text-lg font-semibold mt-0.5">Requisition Summary</h3>
+                                </div>
+                                <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center font-serif font-bold text-xs shrink-0">
+                                    IDA
+                                </span>
+                            </div>
+
+                            <div class="p-5 space-y-4 text-xs">
+                                <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-matte-taupe">
+                                    <div>
+                                        <p class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Reference No.</p>
+                                        <p id="prevRef" class="font-mono font-semibold text-matte-slate mt-0.5">IDA-SMCH-PF-—</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Date</p>
+                                        <p id="prevDate" class="font-mono text-matte-slate/80 mt-0.5">—</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-matte-sand border border-matte-taupe rounded-2xl p-4 flex items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted">Requested Amount</p>
+                                        <p id="prevAmount" class="font-serif text-2xl font-bold text-matte-slate mt-0.5 tabular-nums">BDT 0 /-</p>
+                                    </div>
+                                    <span id="prevCategoryBadge" class="text-[10px] font-mono uppercase tracking-wider bg-white border border-matte-taupe text-matte-slate px-2.5 py-1 rounded-lg max-w-[130px] text-right truncate">
+                                        Unselected
+                                    </span>
+                                </div>
+
+                                <dl class="space-y-2.5 pt-1">
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted shrink-0">Physician</dt>
+                                        <dd id="prevDoctor" class="font-medium text-matte-slate text-right truncate">—</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted shrink-0">Patient</dt>
+                                        <dd id="prevPatient" class="font-medium text-matte-slate text-right truncate">—</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted shrink-0">Age / Sex</dt>
+                                        <dd id="prevAgeSex" class="font-medium text-matte-slate text-right">—</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted shrink-0">Reg / Bed</dt>
+                                        <dd id="prevRegBed" class="font-mono font-medium text-matte-slate text-right">—</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3">
+                                        <dt class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted shrink-0">Department</dt>
+                                        <dd id="prevDept" class="font-medium text-matte-slate text-right truncate">—</dd>
+                                    </div>
+                                    <div id="prevMedRow" class="hidden flex justify-between gap-3">
+                                        <dt class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted shrink-0">Medicines</dt>
+                                        <dd id="prevMedCount" class="font-mono font-semibold text-matte-sage text-right">0 items</dd>
+                                    </div>
+                                </dl>
+
+                                <div class="pt-3.5 border-t border-matte-taupe">
+                                    <p class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted mb-2">PDF Signatories</p>
+                                    <div class="grid grid-cols-1 gap-1.5 text-[11px] text-editorial-muted">
+                                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-matte-slate"></span> <span id="prevSigDoc">Recommending Intern Doctor</span></div>
+                                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-matte-sage"></span> <span>Dr. Miskatul Islam (VP, Poor Fund)</span></div>
+                                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-matte-sage"></span> <span>Dr. Aka Devi (Welfare Secretary)</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- VIEW 2: REQUISITION HISTORY -->
+            <div id="pfViewHistory" class="hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-matte-taupe rounded-2xl p-4 sm:p-5 shadow-app">
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-matte-slate">Generated Requisitions</h3>
+                        <p class="text-xs text-editorial-muted">Stored locally in your browser • Clone any record or re-download PDF</p>
+                    </div>
+                    <button type="button" onclick="switchPfTab('form')" class="px-4 py-2.5 rounded-xl bg-matte-slate text-white text-xs font-mono uppercase tracking-wider font-semibold hover:bg-matte-slateHover">
+                        <i class="fas fa-plus mr-1.5"></i>New Form
+                    </button>
+                </div>
+                <div id="pfHistoryList" class="space-y-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DESKTOP FOOTER -->
+    <footer class="hidden md:block mt-auto border-t border-matte-taupe bg-white py-7">
+        <div class="max-w-7xl mx-auto px-8 flex items-center justify-center text-[11px] font-mono text-editorial-muted uppercase tracking-widest">
+            <p>IDA SMCH 26–27 • © Battery_Low</p>
+        </div>
+    </footer>
+
+    <!-- MOBILE BOTTOM APP TAB BAR -->
+    <nav aria-label="Mobile Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-matte-taupe bg-white/95 glass-tabbar select-none">
+        <div class="grid grid-cols-4 h-16 max-w-lg mx-auto px-1">
+            <button type="button" onclick="navigateTo('home')" id="tab-home" class="tab-btn flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+                <div class="tab-pill px-3.5 py-1 rounded-full transition-colors">
+                    <i class="fas fa-house text-sm"></i>
+                </div>
+                <span class="text-[10px] font-medium tracking-wide">Home</span>
+            </button>
+
+            <button type="button" onclick="navigateTo('executive')" id="tab-executive" class="tab-btn flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+                <div class="tab-pill px-3.5 py-1 rounded-full transition-colors">
+                    <i class="fas fa-users text-sm"></i>
+                </div>
+                <span class="text-[10px] font-medium tracking-wide">Committee</span>
+            </button>
+
+            <button type="button" onclick="navigateTo('requisition', null, 'form')" id="tab-requisition" class="tab-btn flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+                <div class="tab-pill px-3.5 py-1 rounded-full transition-colors">
+                    <i class="fas fa-file-medical text-sm"></i>
+                </div>
+                <span class="text-[10px] font-medium tracking-wide">Requisition</span>
+            </button>
+
+            <button type="button" onclick="navigateTo('about')" id="tab-about" class="tab-btn flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+                <div class="tab-pill px-3.5 py-1 rounded-full transition-colors">
+                    <i class="fas fa-circle-info text-sm"></i>
+                </div>
+                <span class="text-[10px] font-medium tracking-wide">About</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= EXECUTIVE MEMBER DETAIL SHEET ================= -->
+    <div id="memberModal" role="dialog" aria-modal="true" aria-labelledby="memberModalName" class="app-overlay fixed inset-0 z-[65] bg-matte-slate/45 glass-surface flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="app-sheet w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-matte-taupe shadow-2xl">
+            <div class="sm:hidden pt-2.5 pb-1 flex justify-center">
+                <div class="sheet-handle"></div>
+            </div>
+            <div class="p-6 space-y-5">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div id="memberModalAvatar" class="w-16 h-16 rounded-2xl border border-matte-taupe bg-matte-sand overflow-hidden flex items-center justify-center shrink-0 font-serif text-xl font-bold text-editorial-muted"></div>
+                        <div class="min-w-0">
+                            <span id="memberModalRole" class="text-[10px] font-mono uppercase tracking-widest text-editorial-muted block"></span>
+                            <h3 id="memberModalName" class="font-serif text-lg font-bold text-matte-slate leading-snug"></h3>
+                            <span id="memberModalBadge" class="hidden mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-matte-sageSoft border border-matte-sageBorder text-matte-sage text-[9px] font-mono uppercase tracking-wider">
+                                <i class="fas fa-shield-heart"></i> Fund Signatory
+                            </span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeMemberModal()" aria-label="Close member details" class="w-9 h-9 rounded-xl border border-matte-taupe text-editorial-muted hover:text-matte-slate hover:bg-matte-sand flex items-center justify-center shrink-0 transition-colors">
+                        <i class="fas fa-xmark text-sm"></i>
+                    </button>
+                </div>
+
+                <p id="memberModalBio" class="prose-justify text-xs sm:text-sm text-editorial-muted leading-relaxed bg-matte-sand border border-matte-taupe rounded-2xl p-4"></p>
+                <div id="memberModalDetails" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <button type="button" id="memberUseDoctorBtn" class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-matte-slate text-white text-xs font-mono uppercase tracking-wider font-semibold hover:bg-matte-slateHover flex items-center justify-center gap-2 transition-colors">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Use in Requisition</span>
+                    </button>
+                    <button type="button" id="memberPinBtn" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-matte-taupe bg-white text-matte-slate text-xs font-mono uppercase tracking-wider font-semibold hover:border-matte-slate hover:bg-matte-sand flex items-center justify-center gap-2 transition-colors">
+                        <i class="far fa-bookmark"></i>
+                        <span>Pin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-UP TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[70] hidden pointer-events-none">
+        <div class="bg-matte-slate text-white px-4 sm:px-5 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 sm:gap-3 text-xs font-medium max-w-[calc(100vw-2rem)] text-center">
+            <i id="toastIcon" class="fas fa-check-circle text-[#9BB7A9]"></i>
+            <span id="toastMessage">Requisition PDF generated &amp; downloaded</span>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. EXECUTIVE COMMITTEE ROSTER (17 EXECUTIVE OFFICERS)
+           ========================================================================== */
+        const executiveMembers = [
+            { id: 1, name: "Dr. SHM Omar Faruque", role: "President", photo: "images/1.webp" },
+            { id: 2, name: "Dr. Md. Abu Faisal", role: "Senior Vice-President", photo: "images/2.webp" },
+            { id: 3, name: "Dr. Mohammed Taushifun Nabi Tareq", role: "General Secretary", photo: "images/3.webp" },
+            { id: 4, name: "Dr. Miskatul Islam", role: "Vice-President", photo: "images/4.webp" },
+            { id: 5, name: "Dr. Maimuna Mustari Meem", role: "Vice-President", photo: "images/5.webp" },
+            { id: 6, name: "Dr. Sayeda Mahmuda Azam", role: "Vice-President", photo: "images/6.webp" },
+            { id: 7, name: "Dr. Samiha Salim", role: "Assistant General Secretary", photo: "images/7.webp" },
+            { id: 8, name: "Dr. S. M. Mustaqim Billah", role: "Treasurer & Sports Secretary", photo: "images/8.webp" },
+            { id: 9, name: "Dr. Farzana Haque", photo: "images/9.webp", role: "Office Secretary" },
+            { id: 10, name: "Dr. Nabiha Tahsin Arufa", role: "Organizing Secretary", photo: "images/10.webp" },
+            { id: 11, name: "Dr. Israt Jahan", role: "Education & Research Secretary", photo: "images/11.webp" },
+            { id: 12, name: "Dr. Ispita Meharin", role: "Health Secretary", photo: "images/12.webp" },
+            { id: 13, name: "Dr. Siratun Tanjila Kumkum", role: "Cultural Secretary", photo: "images/13.webp" },
+            { id: 14, name: "Dr. Nowshin Layla Mumu", role: "Library Secretary", photo: "images/14.webp" },
+            { id: 15, name: "Dr. Samiha Binte Azad", role: "IT Secretary", photo: "images/15.webp" },
+            { id: 16, name: "Dr. Tayubatun Nur Ruhi", role: "Students Welfare Secretary", photo: "images/16.webp" },
+            { id: 17, name: "Dr. Aka Devi", role: "Patients Welfare Secretary", photo: "images/17.webp" }
+        ];
+
+        /* ==========================================================================
+           2. COMPLETE INTERN DOCTOR DIRECTORY (34 PHYSICIANS)
+           ========================================================================== */
+        const internList = [
+            "Dr. Miskatul Islam",
+            "Dr. Tayubatun Nur Ruhi",
+            "Dr. Aysha Akter",
+            "Dr. Shadia Nowrin Jui",
+            "Dr. Jaheda Alam Jemy",
+            "Dr. S. M. Mustaqim Billah",
+            "Dr. Romana Siddika Tanima",
+            "Dr. Fahim Muntasir",
+            "Dr. Sidratul Montaha",
+            "Dr. Mossa. Taslima Sultana Meem",
+            "Dr. Siratun Tanjila Kumkum",
+            "Dr. Samiha Binte Azad",
+            "Dr. Nabiha Tahsin Arufa",
+            "Dr. Sayeda Mahmuda Azam Meem",
+            "Dr. Roshni Akter",
+            "Dr. Nowshin Layla Mumu",
+            "Dr. SHM Omar Faruque",
+            "Dr. Taslima Akhter",
+            "Dr. Ispita Meharin",
+            "Dr. Md. Abu Faisal",
+            "Dr. Shafinaz Mehzabin Lisha",
+            "Dr. Samiha Salim",
+            "Dr. Israt Jahan",
+            "Dr. Farzana Haque",
+            "Dr. Maimuna Mustari Meem",
+            "Dr. Rubayet Ullah Sajid",
+            "Dr. Jannatul Mawya Nizhu",
+            "Dr. Nusrat Moktary Jasy",
+            "Dr. Shoyeb Islam",
+            "Dr. Aka Devi",
+            "Dr. Adiba Adneen",
+            "Dr. Tausif Un Nabi Tareq",
+            "Dr. Rehan Alam",
+            "Dr. Anup Kanti Das"
+        ];
+
+        const internDirectory = [
+            { "pg": 1, "name": "Dr. Miskatul Islam", "blood": "A +ve", "dob": "03/05/2001", "phone": "+880 1639-314098", "bmdc": "P-164158", "aliases": ["Dr. Miskatul Islam"] },
+            { "pg": 2, "name": "Dr. Tayubatun Nur Ruhi", "blood": "O+ve", "dob": "20/02/2001", "phone": "+880 1708-756252", "bmdc": "P-164159", "aliases": ["Dr. Tayubatun Nur Ruhi"] },
+            { "pg": 3, "name": "Dr. Aysha Akter", "blood": "B +ve", "dob": "31/01/2001", "phone": "+880 1819-049531", "bmdc": "P-164160", "aliases": ["Dr. Aysha Akter"] },
+            { "pg": 4, "name": "Dr. Shadia Nowrin Jui", "blood": "AB +ve", "dob": "02/12/2002", "phone": "+880 1753-152819", "bmdc": "P-164161", "aliases": ["Dr. Shadia Nowrin Jui"] },
+            { "pg": 5, "name": "Dr. Jaheda Alam Jemy", "blood": "O +ve", "dob": "17/02/2001", "phone": "+880 1879-721999", "bmdc": "P-164162", "aliases": ["Dr. Jaheda Alam Jemy"] },
+            { "pg": 6, "name": "Dr. S M Mustaqim Billah", "blood": "O +ve", "dob": "04/08/2002", "phone": "+880 1889-151866", "bmdc": "P-164163", "aliases": ["Dr. S. M. Mustaqim Billah"] },
+            { "pg": 7, "name": "Dr. Romana Siddika Tanima", "blood": "B +ve", "dob": "08/12/2000", "phone": "+880 1639-786838", "bmdc": "P-164164", "aliases": ["Dr. Romana Siddika Tanima"] },
+            { "pg": 8, "name": "Dr. Fahim Muntasir", "blood": "O +ve", "dob": "31/03/2003", "phone": "+880 1858-927404", "bmdc": "P-164165", "aliases": ["Dr. Fahim Muntasir"] },
+            { "pg": 9, "name": "Dr. Sidratul Montaha", "blood": "B +ve", "dob": "06/10/2001", "phone": "+880 1841-987101", "bmdc": "P-164166", "aliases": ["Dr. Sidratul Montaha"] },
+            { "pg": 10, "name": "Dr. Mossa Taslima Sultana", "blood": "O +ve", "dob": "18/11/2001", "phone": "+880 1878-554137", "bmdc": "P-164167", "aliases": ["Dr. Mossa. Taslima Sultana Meem"] },
+            { "pg": 11, "name": "Dr. Siratun Tanjila", "blood": "O +ve", "dob": "26/03/2000", "phone": "+880 1621-749288", "bmdc": "P-164168", "aliases": ["Dr. Siratun Tanjila Kumkum"] },
+            { "pg": 12, "name": "Dr. Samiha Binte Azad", "blood": "B +ve", "dob": "23/11/2001", "phone": "+880 1973-060071", "bmdc": "P-164169", "aliases": ["Dr. Samiha Binte Azad"] },
+            { "pg": 13, "name": "Dr. Nabiha Tahsin", "blood": "B +ve", "dob": "01/12/2002", "phone": "+880 1323-927517", "bmdc": "P-164170", "aliases": ["Dr. Nabiha Tahsin Arufa"] },
+            { "pg": 14, "name": "Dr. Syeda Mahmuda Azam", "blood": "O +ve", "dob": "28/01/2003", "phone": "+880 1316-531888", "bmdc": "P-164171", "aliases": ["Dr. Sayeda Mahmuda Azam Meem"] },
+            { "pg": 15, "name": "Dr. Roshni Akter", "blood": "B +ve", "dob": "15/01/2001", "phone": "+880 1841-959277", "bmdc": "P-164172", "aliases": ["Dr. Roshni Akter"] },
+            { "pg": 16, "name": "Dr. Nowshin Layla Mumu", "blood": "O +ve", "dob": "14/11/2001", "phone": "+880 1764-061498", "bmdc": "P-164173", "aliases": ["Dr. Nowshin Layla Mumu"] },
+            { "pg": 17, "name": "Dr. SHM Omar Faruque", "blood": "A +ve", "dob": "30/12/2001", "phone": "+880 1746-803266", "bmdc": "P-164174", "aliases": ["Dr. SHM Omar Faruque"] },
+            { "pg": 18, "name": "Dr. Taslima Akter", "blood": "AB +ve", "dob": "04/12/2001", "phone": "+880 1855-667828", "bmdc": "P-164175", "aliases": ["Dr. Taslima Akhter"] },
+            { "pg": 19, "name": "Dr. Ispita Meharin", "blood": "O +ve", "dob": "09/12/2001", "phone": "+880 1300-032801", "bmdc": "P-164176", "aliases": ["Dr. Ispita Meharin"] },
+            { "pg": 20, "name": "Dr. Md. Abu Faisal", "blood": "B +ve", "dob": "09/07/2001", "phone": "+880 1790-424497", "bmdc": "P-164177", "aliases": ["Dr. Md. Abu Faisal"] },
+            { "pg": 21, "name": "Dr. Shafinaz Mehzabin Lisha", "blood": "AB +ve", "dob": "28/02/2001", "phone": "+880 1615-101333", "bmdc": "P-164178", "aliases": ["Dr. Shafinaz Mehzabin Lisha"] },
+            { "pg": 22, "name": "Dr. Samiha Salim", "blood": "B +ve", "dob": "22/12/1999", "phone": "+880 1911-159743", "bmdc": "P-164179", "aliases": ["Dr. Samiha Salim"] },
+            { "pg": 23, "name": "Dr. Israt Jahan", "blood": "B +ve", "dob": "01/01/2003", "phone": "+880 1973-168600", "bmdc": "P-164180", "aliases": ["Dr. Israt Jahan"] },
+            { "pg": 24, "name": "Dr. Farzana Haque", "blood": "O +ve", "dob": "06/01/2001", "phone": "+880 1853-607859", "bmdc": "P-164181", "aliases": ["Dr. Farzana Haque"] },
+            { "pg": 25, "name": "Dr. Maimuna Mustari Meem", "blood": "A +ve", "dob": "20/02/2000", "phone": "+880 1770-535647", "bmdc": "P-164182", "aliases": ["Dr. Maimuna Mustari Meem"] },
+            { "pg": 26, "name": "Dr. Md Robayed Ullah", "blood": "B +ve", "dob": "29/08/2001", "phone": "+880 1869-450111", "bmdc": "P-164183", "aliases": ["Dr. Rubayet Ullah Sajid"] },
+            { "pg": 27, "name": "Dr. Jannatul Mawya", "blood": "B +ve", "dob": "24/05/2001", "phone": "+880 1641-304329", "bmdc": "P-164184", "aliases": ["Dr. Jannatul Mawya Nizhu"] },
+            { "pg": 28, "name": "Dr. Nusrat Moktery Jasy", "blood": "O +ve", "dob": "19/08/2002", "phone": "+880 1892-714774", "bmdc": "P-164185", "aliases": ["Dr. Nusrat Moktary Jasy"] },
+            { "pg": 29, "name": "Dr. Shoyeb Islam", "blood": "B +ve", "dob": "17/08/2000", "phone": "+880 1971-055256", "bmdc": "P-164186", "aliases": ["Dr. Shoyeb Islam"] },
+            { "pg": 30, "name": "Dr. Aka Devi", "blood": "O +ve", "dob": "31/12/2000", "phone": "+880 1857-340761", "bmdc": "P-164187", "aliases": ["Dr. Aka Devi"] },
+            { "pg": 31, "name": "Dr. Adiba Adneen", "blood": "O +ve", "dob": "23/04/2000", "phone": "+880 1787-863343", "bmdc": "P-164188", "aliases": ["Dr. Adiba Adneen"] },
+            { "pg": 32, "name": "Dr. Tausifun Nabi Tareq", "blood": "O +ve", "dob": "20/11/1999", "phone": "+880 1850-372508", "bmdc": "P-164189", "aliases": ["Dr. Tausif Un Nabi Tareq"] },
+            { "pg": 33, "name": "Dr. Rehan Alam", "blood": "B +ve", "dob": "24/12/1997", "phone": "+880 1786-514916", "bmdc": "P-164190", "aliases": ["Dr. Rehan Alam"] },
+            { "pg": 34, "name": "Dr. Anup Kanti Das", "blood": "A +ve", "dob": "31/03/1999", "phone": "+880 1814-824504", "bmdc": "P-168334", "aliases": ["Dr. Anup Kanti Das"] }
+        ];
+
+        function getInternInfo(name) {
+            const cleaned = (name || '').toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+            return internDirectory.find(entry => {
+                const candidates = [entry.name, ...(entry.aliases || [])].map(n =>
+                    n.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim()
+                );
+                return candidates.includes(cleaned);
+            }) || null;
+        }
+
+        /* ==========================================================================
+           3. UNIFIED APP STATE & LOCALSTORAGE PERSISTENCE
+           ========================================================================== */
+        const STORAGE_KEY = 'ida_smch_26_27_state_v1';
+
+        const defaultState = {
+            activeTab: 'home',
+            execSubtab: 'roster',
+            pinnedInterns: [],
+            draft: null
+        };
+
+        let appState = loadAppState();
+        let showPinnedOnly = false;
+        let lastFocusedElement = null;
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { ...defaultState };
+                const parsed = JSON.parse(raw);
+                return {
+                    ...defaultState,
+                    ...parsed,
+                    pinnedInterns: Array.isArray(parsed.pinnedInterns) ? parsed.pinnedInterns : []
+                };
+            } catch (_) {
+                return { ...defaultState };
+            }
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (_) {}
+        }
+
+        function resetAppState() {
+            appState = { ...defaultState };
+            saveAppState();
+            document.getElementById('requisitionForm').reset();
+            document.getElementById('medicineRows').innerHTML = '';
+            syncAppUI();
+            updateLivePreview();
+            showToast('Local draft & pinned interns cleared');
+        }
+
+        function normalizeDoctorMatch(name) {
+            const cleaned = (name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            if (internList.some(d => d.toLowerCase() === cleaned)) {
+                return internList.find(d => d.toLowerCase() === cleaned);
+            }
+            if (cleaned.includes('tareq')) return 'Dr. Tausif Un Nabi Tareq';
+            if (cleaned.includes('azam')) return 'Dr. Sayeda Mahmuda Azam Meem';
+            return '';
+        }
+
+        function navigateTo(pageId, subtab = null) {
+            appState.activeTab = pageId;
+            if (subtab) appState.execSubtab = subtab;
+            saveAppState();
+
+            document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) targetPage.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-matte-slate', 'text-white');
+                btn.classList.add('text-editorial-muted');
+            });
+            const activeNav = document.getElementById(`nav-${pageId}`);
+            if (activeNav) {
+                activeNav.classList.remove('text-editorial-muted');
+                activeNav.classList.add('bg-matte-slate', 'text-white');
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-matte-slate');
+                btn.classList.add('text-editorial-muted');
+                btn.querySelector('.tab-pill')?.classList.remove('bg-matte-slate', 'text-white');
+            });
+            const activeTabBtn = document.getElementById(`tab-${pageId}`);
+            if (activeTabBtn) {
+                activeTabBtn.classList.remove('text-editorial-muted');
+                activeTabBtn.classList.add('text-matte-slate');
+                activeTabBtn.querySelector('.tab-pill')?.classList.add('bg-matte-slate', 'text-white');
+            }
+
+            if (pageId === 'executive') {
+                switchExecutiveSubtab(appState.execSubtab || 'roster');
+            } else if (pageId === 'requisition') {
+                updateLivePreview();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchExecutiveSubtab(subtab) {
+            appState.execSubtab = subtab;
+            saveAppState();
+
+            const isRoster = subtab === 'roster';
+            document.getElementById('execSubtabRoster').classList.toggle('hidden', !isRoster);
+            document.getElementById('execSubtabDirectory').classList.toggle('hidden', isRoster);
+
+            const rosterBtn = document.getElementById('subtab-roster');
+            const dirBtn = document.getElementById('subtab-directory');
+            rosterBtn.className = isRoster
+                ? 'px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-semibold bg-matte-slate text-white transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-medium text-editorial-muted hover:text-matte-slate transition-all';
+            dirBtn.className = !isRoster
+                ? 'px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-semibold bg-matte-slate text-white transition-all'
+                : 'px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider font-medium text-editorial-muted hover:text-matte-slate transition-all';
+
+            if (!isRoster) renderInternDirectory();
+        }
+
+        function selectDoctorForRequisition(doctorName) {
+            const matched = normalizeDoctorMatch(doctorName);
+            const select = document.getElementById('reqInternSelect');
+            if (matched) {
+                select.value = matched;
+                closeMemberModal();
+                navigateTo('requisition');
+                persistDraftFromForm();
+                updateLivePreview();
+                showToast(`Selected ${matched} for requisition`);
+            } else {
+                showToast('Officer is not in the intern endorsement list', true);
+            }
+        }
+
+        /* ==========================================================================
+           5. EXECUTIVE ROSTER, MEMBER SHEET & INTERN DIRECTORY
+           ========================================================================== */
+        function renderExecutiveMembers() {
+            const grid = document.getElementById('execGrid');
+            const query = (document.getElementById('execSearchInput')?.value || '').toLowerCase().trim();
+
+            const filtered = executiveMembers.filter(m => {
+                return !query || m.name.toLowerCase().includes(query) || m.role.toLowerCase().includes(query);
+            });
+
+            grid.innerHTML = '';
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-14 text-editorial-muted font-serif">No committee officers matched your search.</div>`;
+                return;
+            }
+
+            filtered.forEach(m => {
+                const initials = m.name.replace('Dr. ', '').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const isSignatory = m.name === 'Dr. Miskatul Islam' || m.name === 'Dr. Aka Devi';
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => openMemberModal(m);
+                card.className = "app-card text-left group p-3.5 sm:p-5 border border-matte-taupe/85 bg-white/95 rounded-2xl sm:rounded-3xl space-y-3 hover:border-matte-sage/60 active:scale-[0.98] transition-all duration-200 shadow-app";
+                card.innerHTML = `
+                    <div class="w-full aspect-square border border-matte-taupe rounded-xl overflow-hidden bg-matte-sand flex items-center justify-center relative">
+                        <img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<span class=\\'font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-widest text-editorial-muted/70 select-none\\'>${initials}</span>'">
+                        ${isSignatory ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-matte-sage text-white text-[9px] font-mono uppercase tracking-wider shadow-sm">Fund</span>' : ''}
+                    </div>
+                    <div class="space-y-0.5 sm:space-y-1">
+                        <span class="text-[10px] sm:text-[11px] lg:text-xs font-mono tracking-wider uppercase text-editorial-muted block leading-snug">${m.role}</span>
+                        <h4 class="font-serif text-[13px] sm:text-base lg:text-lg font-semibold text-matte-slate leading-snug">${m.name}</h4>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openMemberModal(member) {
+            lastFocusedElement = document.activeElement;
+            const initials = member.name.replace('Dr. ', '').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const isSignatory = member.name === 'Dr. Miskatul Islam' || member.name === 'Dr. Aka Devi';
+            const matchedIntern = normalizeDoctorMatch(member.name);
+            const info = getInternInfo(matchedIntern || member.name) || getInternInfo(member.name);
+            const isPinned = appState.pinnedInterns.includes(matchedIntern || member.name);
+
+            document.getElementById('memberModalRole').textContent = member.role;
+            document.getElementById('memberModalName').textContent = member.name;
+            document.getElementById('memberModalBadge').classList.toggle('hidden', !isSignatory);
+            const bioEl = document.getElementById('memberModalBio');
+            bioEl.classList.add('hidden');
+            bioEl.textContent = '';
+
+            const detailsEl = document.getElementById('memberModalDetails');
+            if (info) {
+                detailsEl.classList.remove('hidden');
+                detailsEl.innerHTML = `
+                    <div class="p-3 rounded-xl border border-matte-taupe bg-matte-sand/70">
+                        <span class="text-[9px] font-mono uppercase tracking-widest text-editorial-muted block">BMDC</span>
+                        <span class="font-mono font-semibold text-matte-slate">${info.bmdc}</span>
+                    </div>
+                    <div class="p-3 rounded-xl border border-matte-terracottaBorder bg-matte-terracottaSoft">
+                        <span class="text-[9px] font-mono uppercase tracking-widest text-matte-terracotta/80 block">Blood Group</span>
+                        <span class="font-mono font-semibold text-matte-terracotta">${info.blood}</span>
+                    </div>
+                    <div class="p-3 rounded-xl border border-matte-taupe bg-matte-sand/70">
+                        <span class="text-[9px] font-mono uppercase tracking-widest text-editorial-muted block">Date of Birth</span>
+                        <span class="font-mono font-semibold text-matte-slate">${info.dob}</span>
+                    </div>
+                    <div class="p-3 rounded-xl border border-matte-taupe bg-matte-sand/70">
+                        <span class="text-[9px] font-mono uppercase tracking-widest text-editorial-muted block">Phone</span>
+                        <a href="tel:${info.phone.replace(/[^+\d]/g, '')}" class="font-mono font-semibold text-matte-slate underline underline-offset-2">${info.phone}</a>
+                    </div>
+                `;
+            } else {
+                detailsEl.classList.add('hidden');
+                detailsEl.innerHTML = '';
+            }
+
+            const avatar = document.getElementById('memberModalAvatar');
+            avatar.innerHTML = member.photo
+                ? `<img src="${member.photo}" alt="${member.name}" class="w-full h-full object-cover" onerror="this.outerHTML='<span>${initials}</span>'">`
+                : `<span>${initials}</span>`;
+
+            const useBtn = document.getElementById('memberUseDoctorBtn');
+            useBtn.disabled = !matchedIntern;
+            useBtn.classList.toggle('opacity-40', !matchedIntern);
+            useBtn.onclick = () => selectDoctorForRequisition(member.name);
+
+            const pinBtn = document.getElementById('memberPinBtn');
+            pinBtn.innerHTML = `<i class="${isPinned ? 'fas' : 'far'} fa-bookmark"></i><span>${isPinned ? 'Pinned' : 'Pin'}</span>`;
+            pinBtn.onclick = () => {
+                togglePinIntern(matchedIntern || member.name);
+                openMemberModal(member);
+            };
+
+            document.getElementById('memberModal').classList.add('is-open');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeMemberModal() {
+            document.getElementById('memberModal').classList.remove('is-open');
+            document.body.classList.remove('overflow-hidden');
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        }
+
+        function togglePinIntern(name) {
+            if (!name) return;
+            const idx = appState.pinnedInterns.indexOf(name);
+            if (idx >= 0) {
+                appState.pinnedInterns.splice(idx, 1);
+                showToast(`Unpinned ${name}`);
+            } else {
+                appState.pinnedInterns.unshift(name);
+                showToast(`Pinned ${name}`);
+            }
+            saveAppState();
+            renderInternDirectory();
+        }
+
+        function renderInternDirectory() {
+            const grid = document.getElementById('internDirectoryGrid');
+            const query = (document.getElementById('internSearchInput')?.value || '').toLowerCase().trim();
+            const sorted = [...internList];
+
+            const filtered = sorted.filter(name => {
+                const info = getInternInfo(name);
+                const haystack = [name, info?.bmdc, info?.blood, info?.dob, info?.phone].filter(Boolean).join(' ').toLowerCase();
+                const matchQuery = !query || haystack.includes(query);
+                const matchPin = !showPinnedOnly || appState.pinnedInterns.includes(name);
+                return matchQuery && matchPin;
+            });
+
+            document.getElementById('pinnedCountLabel').textContent = String(appState.pinnedInterns.length);
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-editorial-muted font-serif">No intern physicians found.</div>`;
+                return;
+            }
+
+            filtered.forEach(name => {
+                const execMatch = executiveMembers.find(m => normalizeDoctorMatch(m.name) === name);
+                const memberPayload = execMatch || {
+                    id: name,
+                    name,
+                    role: 'Intern Physician',
+                    photo: ''
+                };
+
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.onclick = () => openMemberModal(memberPayload);
+                row.className = "w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-matte-taupe bg-white shadow-sm hover:border-matte-slate active:scale-[0.99] transition-all";
+                const info = getInternInfo(name);
+                row.innerHTML = `
+                    <div class="min-w-0 space-y-1">
+                        <div class="flex items-center gap-2">
+                            <p class="font-serif text-sm font-semibold text-matte-slate truncate">${name}</p>
+                            ${info ? `<span class="text-[10px] font-mono font-semibold text-matte-terracotta bg-matte-terracottaSoft border border-matte-terracottaBorder px-1.5 py-0.5 rounded shrink-0">${info.blood}</span>` : ''}
+                        </div>
+                        <p class="text-[10px] font-mono text-editorial-muted truncate">${info ? `${info.bmdc} • ${info.phone} • DOB ${info.dob}` : 'Intern Physician'}</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-xs text-matte-taupeDark shrink-0"></i>
+                `;
+                grid.appendChild(row);
+            });
+        }
+
+        /* ==========================================================================
+           6. HOME DRAFT SYNC & DIRECTORY SYNC
+           ========================================================================== */
+        function syncAppUI() {
+            const draftBanner = document.getElementById('draftBanner');
+            const hasDraft = Boolean(appState.draft && (appState.draft.patientName || appState.draft.regNo || appState.draft.amount));
+            draftBanner.classList.toggle('hidden', !hasDraft);
+            draftBanner.classList.toggle('flex', hasDraft);
+
+            renderInternDirectory();
+        }
+
+        /* ==========================================================================
+           7. POOR FUND FORM ENGINE & BED PREFIXING
+           ========================================================================== */
+        const KNOWN_BED_PREFIXES = [
+            'Ortho-M-', 'Ortho-F-', 'ENT-M-', 'ENT-F-',
+            'Gynae-', 'Obs-', 'NICU-', 'SM-', 'SF-', 'MM-', 'MF-', 'P-'
+        ];
+
+        function stripBedPrefix(raw) {
+            let value = (raw || '').trim();
+            for (const prefix of KNOWN_BED_PREFIXES) {
+                if (value.toLowerCase().startsWith(prefix.toLowerCase())) {
+                    value = value.slice(prefix.length).trim();
+                    break;
+                }
+            }
+            return value;
+        }
+
+        function getBedPrefix() {
+            const dept = document.getElementById('reqDepartment').value;
+            const sex = document.getElementById('reqSex').value;
+            const isNicu = document.getElementById('reqNicu').checked;
+            const gynaeSub = document.getElementById('reqGynaeSub').value;
+
+            if (dept === 'General Surgery') return sex === 'Male' ? 'SM-' : sex === 'Female' ? 'SF-' : '';
+            if (dept === 'Internal Medicine') return sex === 'Male' ? 'MM-' : sex === 'Female' ? 'MF-' : '';
+            if (dept === 'Paediatrics') return isNicu ? 'NICU-' : 'P-';
+            if (dept === 'Obstetrics & Gynaecology') return gynaeSub === 'Obs' ? 'Obs-' : 'Gynae-';
+            if (dept === 'Orthopaedics') return sex === 'Male' ? 'Ortho-M-' : sex === 'Female' ? 'Ortho-F-' : '';
+            if (dept === 'ENT & HNS') return sex === 'Male' ? 'ENT-M-' : sex === 'Female' ? 'ENT-F-' : '';
+            return '';
+        }
+
+        function getFormattedBedNo() {
+            const raw = stripBedPrefix(document.getElementById('reqBedNo').value);
+            if (!raw) return '';
+            return `${getBedPrefix()}${raw}`;
+        }
+
+        function updateBedPrefixBadge() {
+            const prefix = getBedPrefix();
+            const badge = document.getElementById('bedPrefixBadge');
+            if (prefix) {
+                badge.textContent = prefix;
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+            } else {
+                badge.textContent = '';
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+            }
+        }
+
+        function syncGynaePills(value) {
+            document.getElementById('reqGynaeSub').value = value;
+            document.querySelectorAll('.gynae-pill').forEach(btn => {
+                const active = btn.dataset.gynaeSub === value;
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('text-matte-slate', active);
+                btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('font-semibold', active);
+                btn.classList.toggle('font-medium', !active);
+                btn.classList.toggle('text-editorial-muted', !active);
+            });
+            updateBedPrefixBadge();
+            updateLivePreview();
+        }
+
+        function handleDepartmentChange() {
+            const dept = document.getElementById('reqDepartment').value;
+            const isPaeds = dept === 'Paediatrics';
+            const isGynae = dept === 'Obstetrics & Gynaecology';
+
+            document.getElementById('paedsSubBox').classList.toggle('hidden', !isPaeds);
+            if (!isPaeds) document.getElementById('reqNicu').checked = false;
+
+            document.getElementById('gynaeSubBox').classList.toggle('hidden', !isGynae);
+            document.getElementById('sexLockNote').classList.toggle('hidden', !isGynae);
+
+            document.querySelectorAll('.sex-pill').forEach(btn => {
+                btn.disabled = isGynae && btn.dataset.sex !== 'Female';
+            });
+            if (isGynae) {
+                syncSexPills('Female');
+                if (!document.getElementById('reqGynaeSub').value) syncGynaePills('Gynae');
+            }
+            updateBedPrefixBadge();
+            updateLivePreview();
+        }
+
+        function syncSexPills(value) {
+            document.getElementById('reqSex').value = value;
+            document.querySelectorAll('.sex-pill').forEach(btn => {
+                const active = btn.dataset.sex === value;
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('text-matte-slate', active);
+                btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('font-semibold', active);
+                btn.classList.toggle('text-editorial-muted', !active);
+            });
+            updateBedPrefixBadge();
+            updateLivePreview();
+        }
+
+        let toastTimer = null;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').className = isError
+                ? 'fas fa-circle-exclamation text-[#D4938B]'
+                : 'fas fa-check-circle text-[#9BB7A9]';
+            toast.classList.remove('hidden', 'toast-active');
+            void toast.offsetWidth;
+            toast.classList.add('toast-active');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-active');
+            }, 3200);
+        }
+
+        function setSubmitLoading(isLoading) {
+            [document.getElementById('submitBtnDesktop'), document.getElementById('submitBtnMobile')].filter(Boolean).forEach(btn => {
+                btn.disabled = isLoading;
+                btn.innerHTML = isLoading
+                    ? '<i class="fas fa-circle-notch fa-spin"></i><span>Building PDF...</span>'
+                    : '<i class="fas fa-file-pdf"></i><span>Generate PDF</span>';
+            });
+        }
+
+        function getFormattedAge() {
+            const age = document.getElementById('reqAge').value.trim();
+            const months = document.getElementById('reqAgeMonths').value.trim();
+            const days = document.getElementById('reqAgeDays').value.trim();
+            const parts = [];
+            if (Number(age)) parts.push(`${Number(age)} ${Number(age) === 1 ? 'Year' : 'Years'}`);
+            if (Number(months)) parts.push(`${Number(months)} ${Number(months) === 1 ? 'Month' : 'Months'}`);
+            if (Number(days)) parts.push(`${Number(days)} ${Number(days) === 1 ? 'Day' : 'Days'}`);
+            return parts.join(' ');
+        }
+
+        function updateMedicineIndices() {
+            const rows = [...document.querySelectorAll('#medicineRows .medicine-row')];
+            rows.forEach((row, idx) => {
+                row.querySelector('.med-index').textContent = `#${idx + 1}`;
+            });
+            document.getElementById('medCountBadge').textContent = `${rows.length}/10`;
+            const addBtn = document.getElementById('addMedicine');
+            if (addBtn) {
+                addBtn.disabled = rows.length >= 10;
+                addBtn.classList.toggle('opacity-40', rows.length >= 10);
+            }
+        }
+
+        function persistDraftFromForm() {
+            appState.draft = {
+                doctorName: document.getElementById('reqInternSelect').value,
+                patientName: document.getElementById('reqPatientName').value,
+                regNo: document.getElementById('reqRegNo').value,
+                bedNo: document.getElementById('reqBedNo').value,
+                age: document.getElementById('reqAge').value,
+                months: document.getElementById('reqAgeMonths').value,
+                days: document.getElementById('reqAgeDays').value,
+                sex: document.getElementById('reqSex').value,
+                department: document.getElementById('reqDepartment').value,
+                category: document.getElementById('reqCategory').value,
+                amount: document.getElementById('reqAmount').value,
+                purpose: document.getElementById('reqPurpose').value
+            };
+            saveAppState();
+            syncAppUI();
+        }
+
+        function updateLivePreview() {
+            const doctor = document.getElementById('reqInternSelect').value;
+            const patient = document.getElementById('reqPatientName').value.trim();
+            const regNo = document.getElementById('reqRegNo').value.trim();
+            const bedDisplay = getFormattedBedNo();
+            const ageText = getFormattedAge();
+            const sex = document.getElementById('reqSex').value;
+            const dept = document.getElementById('reqDepartment').value;
+            const category = document.getElementById('reqCategory').value;
+            const numAmount = Number(document.getElementById('reqAmount').value) || 0;
+            const formattedAmt = numAmount.toLocaleString();
+
+            const now = new Date();
+            const mmyy = String(now.getMonth() + 1).padStart(2, '0') + String(now.getFullYear()).slice(-2);
+            const refNo = `IDA-SMCH-PF-${mmyy}-${regNo || '____'}`;
+            const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            document.getElementById('amountPreview').textContent = `৳ ${formattedAmt} /-`;
+            const regBedText = (regNo || bedDisplay) ? `${regNo || '—'} / Bed ${bedDisplay || '—'}` : '—';
+
+            document.getElementById('prevRef').textContent = refNo;
+            document.getElementById('prevDate').textContent = dateStr;
+            document.getElementById('prevAmount').textContent = `BDT ${formattedAmt} /-`;
+            document.getElementById('prevCategoryBadge').textContent = category || 'Unselected';
+            document.getElementById('prevDoctor').textContent = doctor || '—';
+            document.getElementById('prevPatient').textContent = patient || '—';
+            document.getElementById('prevAgeSex').textContent = [ageText, sex].filter(Boolean).join(' / ') || '—';
+            document.getElementById('prevRegBed').textContent = regBedText;
+            document.getElementById('prevDept').textContent = dept || '—';
+            document.getElementById('prevSigDoc').textContent = doctor || 'Recommending Intern Doctor';
+
+            const medRow = document.getElementById('prevMedRow');
+            const medCount = document.querySelectorAll('#medicineRows .medicine-row').length;
+            if (category === 'Medicine & Supplies') {
+                medRow.classList.remove('hidden');
+                document.getElementById('prevMedCount').textContent = `${medCount} ${medCount === 1 ? 'item' : 'items'}`;
+            } else {
+                medRow.classList.add('hidden');
+            }
+
+            document.getElementById('mobileSummarySubtitle').textContent = patient || 'No patient entered yet';
+            document.getElementById('mobileSummaryAmount').textContent = `৳ ${formattedAmt}`;
+            document.getElementById('mPrevRef').textContent = refNo;
+            document.getElementById('mPrevDate').textContent = dateStr;
+            document.getElementById('mPrevDoctor').textContent = doctor || '—';
+            document.getElementById('mPrevDept').textContent = dept || '—';
+            document.getElementById('mPrevCategory').textContent = category || '—';
+            document.getElementById('mPrevRegBed').textContent = regBedText;
+
+            const checks = [
+                Boolean(doctor), Boolean(patient), Boolean(regNo), Boolean(bedDisplay),
+                Boolean(ageText), Boolean(sex), Boolean(dept), Boolean(category && numAmount > 0)
+            ];
+            const completed = checks.filter(Boolean).length;
+            const pct = Math.round((completed / checks.length) * 100);
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+            document.getElementById('progressTextDesktop').textContent = `${completed} / ${checks.length} Fields`;
+        }
+
+        function populateInternSelect() {
+            const select = document.getElementById('reqInternSelect');
+            select.innerHTML = '<option value="">Select Recommending Doctor...</option>';
+            internList.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+            });
+        }
+
+        function addMedicineRow() {
+            const rows = document.getElementById('medicineRows');
+            if (rows.children.length >= 10) return;
+            const row = document.getElementById('medicineTemplate').content.firstElementChild.cloneNode(true);
+            row.querySelector('.med-remove').onclick = () => {
+                if (rows.children.length > 1) {
+                    row.remove();
+                    updateMedicineIndices();
+                    updateLivePreview();
+                }
+            };
+            rows.appendChild(row);
+            updateMedicineIndices();
+            updateLivePreview();
+        }
+
+        function toggleMedicineBox() {
+            const show = document.getElementById('reqCategory').value === 'Medicine & Supplies';
+            const box = document.getElementById('medicineBox');
+            box.classList.toggle('hidden', !show);
+            box.disabled = !show;
+            if (show && !document.querySelector('.medicine-row')) addMedicineRow();
+            updateMedicineIndices();
+            updateLivePreview();
+        }
+
+        /* ==========================================================================
+           8. jsPDF REQUISITION GENERATOR (MATTED PRINT-FRIENDLY PALETTE)
+           ========================================================================== */
+        async function buildAndSavePDF(record) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            const margin = 18;
+            const pageWidth = 210;
+            const contentWidth = pageWidth - (margin * 2);
+
+            // Refined print-friendly matted tones
+            const cBlack = [43, 52, 64];         // Matted Slate
+            const cDark = [61, 72, 86];          // Soft Slate
+            const cMuted = [107, 114, 128];      // Muted Gray
+            const cSage = [74, 107, 93];         // Matted Sage
+            const cLightBorder = [224, 219, 211];// Warm Taupe
+            const cBgLight = [244, 242, 238];    // Matted Sand
+
+            const loadImage = (src) => new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'Anonymous';
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+
+            const logoImg = await loadImage('ida-logo.png');
+            let topY = 16;
+
+            if (logoImg) {
+                doc.addImage(logoImg, 'PNG', margin, topY, 18, 18);
+            } else {
+                doc.setFillColor(...cBgLight);
+                doc.setDrawColor(...cBlack);
+                doc.setLineWidth(0.3);
+                doc.rect(margin, topY, 18, 18, 'FD');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.setTextColor(...cBlack);
+                doc.text('IDA', margin + 9, topY + 11, { align: 'center' });
+            }
+
+            const textLeft = margin + 23;
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.setTextColor(...cBlack);
+            doc.text('INTERN DOCTORS ASSOCIATION (IDA)', textLeft, topY + 5);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10.5);
+            doc.setTextColor(...cMuted);
+            doc.text('DR. OMAR - DR. TAREQ PANEL 26-27', textLeft, topY + 10.5);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor(...cSage);
+            doc.text('POOR FUND REQUISITION', textLeft, topY + 16);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor(...cBlack);
+            doc.text(record.refNo, margin + contentWidth, topY + 5, { align: 'right' });
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(...cMuted);
+            doc.text(`Date: ${record.dateStr}`, margin + contentWidth, topY + 10.5, { align: 'right' });
+
+            let y = topY + 24;
+            doc.setDrawColor(...cBlack);
+            doc.setLineWidth(0.4);
+            doc.line(margin, y, margin + contentWidth, y);
+
+            y += 8;
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(7);
+            doc.setTextColor(...cSage);
+            doc.text('01 // RECOMMENDING PHYSICIAN', margin, y);
+
+            y += 4;
+            doc.setFillColor(...cBgLight);
+            doc.setDrawColor(...cLightBorder);
+            doc.setLineWidth(0.2);
+            doc.roundedRect(margin, y, contentWidth, 14, 1, 1, 'FD');
+
+            doc.setFontSize(7.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...cMuted);
+            doc.text('Name:', margin + 5, y + 6);
+            doc.text('Designation:', margin + 92, y + 6);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.setTextColor(...cBlack);
+            doc.text(record.doctorName, margin + 24, y + 6);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+            doc.setTextColor(...cDark);
+            doc.text('Intern Doctor', margin + 114, y + 6);
+
+            doc.setFontSize(7.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...cMuted);
+            doc.text('Affiliation:', margin + 5, y + 10.5);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.5);
+            doc.setTextColor(...cDark);
+            doc.text('Southern Medical College & Hospital', margin + 24, y + 10.5);
+
+            y += 20;
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(7);
+            doc.setTextColor(...cSage);
+            doc.text('02 // PATIENT PARTICULARS', margin, y);
+
+            y += 4;
+            doc.setFillColor(...cBgLight);
+            doc.setDrawColor(...cLightBorder);
+            doc.setLineWidth(0.2);
+            doc.roundedRect(margin, y, contentWidth, 22, 1, 1, 'FD');
+
+            doc.setFontSize(7.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...cMuted);
+            doc.text('Patient Name:', margin + 5, y + 6.5);
+            doc.text('Reg No:', margin + 92, y + 6.5);
+            doc.text('Bed No:', margin + 135, y + 6.5);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.setTextColor(...cBlack);
+            const fitText = (text, x, maxWidth) => {
+                const width = doc.getTextWidth(text);
+                if (width > maxWidth) doc.setFontSize(8.5 * maxWidth / width);
+                doc.text(text, x, y + 6.5);
+                doc.setFontSize(8.5);
+            };
+            fitText(record.patientName, margin + 28, 60);
+            fitText(record.regNo, margin + 106, 26);
+            fitText(record.bedNo, margin + 149, 22);
+
+            doc.setDrawColor(...cLightBorder);
+            doc.line(margin + 4, y + 11, margin + contentWidth - 4, y + 11);
+
+            doc.setFontSize(7.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...cMuted);
+            doc.text('Age / Sex:', margin + 5, y + 17.5);
+            doc.text('Department:', margin + 92, y + 17.5);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+            doc.setTextColor(...cDark);
+            doc.text(record.ageGenderText, margin + 28, y + 17.5);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...cBlack);
+            doc.text(record.department, margin + 114, y + 17.5);
+
+            y += 28;
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(7);
+            doc.setTextColor(...cSage);
+            doc.text('03 // AID ASSISTANCE', margin, y);
+
+            y += 4;
+            doc.setDrawColor(...cBlack);
+            doc.setLineWidth(0.3);
+            doc.roundedRect(margin, y, contentWidth, 18, 1, 1, 'D');
+
+            doc.setFontSize(7.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...cMuted);
+            doc.text('Fund Category:', margin + 5, y + 7);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.setTextColor(...cBlack);
+            doc.text(record.category, margin + 28, y + 7);
+
+            doc.setFontSize(8);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...cMuted);
+            doc.text('Disbursement From: SMCH IDA 26-27 Poor Fund', margin + 5, y + 13);
+
+            const amtWidth = 62;
+            const amtX = margin + contentWidth - amtWidth - 4;
+            doc.setFillColor(238, 243, 240); // Soft Sage tint
+            doc.setDrawColor(209, 221, 215);
+            doc.roundedRect(amtX, y + 3.5, amtWidth, 11, 1, 1, 'FD');
+
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...cBlack);
+            doc.text('REQUESTED:', amtX + 5, y + 10.5);
+            doc.text(`BDT ${Number(record.amount).toLocaleString()} /-`, amtX + amtWidth - 4, y + 11, { align: 'right' });
+
+            y += 22;
+            let boxHeight = 0;
+            if (record.purpose) {
+                doc.setFontSize(7.5);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(...cMuted);
+                doc.text('Clinical Justification & Medical Necessity:', margin, y);
+
+                y += 3;
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(...cDark);
+
+                const splitPurpose = doc.splitTextToSize(record.purpose, contentWidth - 10);
+                boxHeight = Math.max(22, (splitPurpose.length * 4.5) + 6);
+
+                doc.setFillColor(...cBgLight);
+                doc.setDrawColor(...cLightBorder);
+                doc.setLineWidth(0.2);
+                doc.roundedRect(margin, y, contentWidth, boxHeight, 1, 1, 'FD');
+                doc.text(splitPurpose, margin + 5, y + 6);
+            }
+
+            if (record.medicines && record.medicines.length) {
+                let my = y + boxHeight + 7;
+                const needed = 8 + record.medicines.reduce((h, m) => h + 5 * doc.splitTextToSize(m.name, 110).length, 0);
+                if (my + needed > 238) { doc.addPage(); my = 20; }
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(8);
+                doc.setTextColor(...cBlack);
+                doc.text('Type', margin + 5, my);
+                doc.text('Medicine (with dose)', margin + 34, my);
+                doc.text('Qty', margin + contentWidth - 5, my, { align: 'right' });
+                doc.setDrawColor(...cLightBorder);
+                doc.line(margin, my + 2, margin + contentWidth, my + 2);
+                my += 7;
+                doc.setFont('helvetica', 'normal');
+                record.medicines.forEach(m => {
+                    const lines = doc.splitTextToSize(m.name, 110);
+                    doc.text(m.type, margin + 5, my);
+                    doc.text(lines, margin + 34, my);
+                    doc.text(m.qty, margin + contentWidth - 5, my, { align: 'right' });
+                    my += 5 * lines.length;
+                });
+            }
+
+            const sigY = 246;
+            doc.setDrawColor(...cBlack);
+            doc.setLineWidth(0.3);
+            const colW = 50;
+            const colGap = (contentWidth - (colW * 3)) / 2;
+
+            const s1X = margin;
+            doc.line(s1X, sigY, s1X + colW, sigY);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(...cBlack);
+            doc.text(record.doctorName, s1X, sigY + 4.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7);
+            doc.setTextColor(...cMuted);
+            doc.text('Recommending Physician', s1X, sigY + 8.5);
+
+            const s2X = margin + colW + colGap;
+            doc.line(s2X, sigY, s2X + colW, sigY);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(...cBlack);
+            doc.text('Dr. Miskatul Islam', s2X, sigY + 4.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7);
+            doc.setTextColor(...cMuted);
+            doc.text('VP (Poor Fund In-charge)', s2X, sigY + 8.5);
+
+            const s3X = margin + (colW * 2) + (colGap * 2);
+            doc.line(s3X, sigY, s3X + colW, sigY);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(...cBlack);
+            doc.text('Dr. Aka Devi', s3X, sigY + 4.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7);
+            doc.setTextColor(...cMuted);
+            doc.text('Patients Welfare Secretary', s3X, sigY + 8.5);
+
+            doc.setDrawColor(...cLightBorder);
+            doc.setLineWidth(0.2);
+            doc.line(margin, 276, margin + contentWidth, 276);
+            doc.setFontSize(6.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...cMuted);
+            doc.text('IDA SMCH 2026–2027 • Poor Fund Requisition • © Battery_Low', 105, 281, { align: 'center' });
+
+            doc.save(`IDA_PF_Requisition_${record.regNo.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
+
+            appState.draft = null;
+            saveAppState();
+            syncAppUI();
+        }
+
+        async function generatePDFRequisition(event) {
+            event.preventDefault();
+
+            const doctorName = document.getElementById('reqInternSelect').value;
+            const patientName = document.getElementById('reqPatientName').value.trim();
+            const regNo = document.getElementById('reqRegNo').value.trim();
+            const age = document.getElementById('reqAge').value.trim();
+            const months = document.getElementById('reqAgeMonths').value.trim();
+            const days = document.getElementById('reqAgeDays').value.trim();
+            const sex = document.getElementById('reqSex').value;
+            const department = document.getElementById('reqDepartment').value;
+            const category = document.getElementById('reqCategory').value;
+            const amount = document.getElementById('reqAmount').value;
+            const purpose = document.getElementById('reqPurpose').value.trim();
+            const bedNo = getFormattedBedNo();
+            const medicines = category === 'Medicine & Supplies'
+                ? [...document.querySelectorAll('.medicine-row')].map(r => ({
+                    type: r.querySelector('.med-type').value,
+                    name: r.querySelector('.med-name').value.trim(),
+                    qty: r.querySelector('.med-qty').value
+                }))
+                : [];
+
+            if (!Number(age) && !Number(months) && !Number(days)) {
+                const ageInput = document.getElementById('reqAge');
+                ageInput.setCustomValidity('Enter age in years, months or days.');
+                ageInput.reportValidity();
+                document.querySelectorAll('#reqAge, #reqAgeMonths, #reqAgeDays').forEach(el =>
+                    el.addEventListener('input', () => ageInput.setCustomValidity(''), { once: true }));
+                return;
+            }
+            if (!sex) {
+                showToast('Please select the patient sex.', true);
+                return;
+            }
+
+            setSubmitLoading(true);
+            try {
+                const ageParts = [];
+                if (Number(age)) ageParts.push(`${Number(age)} ${Number(age) === 1 ? 'Year' : 'Years'}`);
+                if (Number(months)) ageParts.push(`${Number(months)} ${Number(months) === 1 ? 'Month' : 'Months'}`);
+                if (Number(days)) ageParts.push(`${Number(days)} ${Number(days) === 1 ? 'Day' : 'Days'}`);
+
+                const now = new Date();
+                const mmyy = String(now.getMonth() + 1).padStart(2, '0') + String(now.getFullYear()).slice(-2);
+                const record = {
+                    id: `pf_${Date.now()}`,
+                    refNo: `IDA-SMCH-PF-${mmyy}-${regNo}`,
+                    dateStr: now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+                    doctorName,
+                    patientName,
+                    regNo,
+                    bedNo,
+                    age,
+                    months,
+                    days,
+                    sex,
+                    ageGenderText: `${ageParts.join(' ')} / ${sex}`,
+                    department,
+                    category,
+                    amount: Number(amount),
+                    purpose,
+                    medicines
+                };
+
+                await buildAndSavePDF(record);
+                showToast('Requisition PDF generated & downloaded');
+                document.getElementById('requisitionForm').reset();
+            } catch (err) {
+                console.error(err);
+                showToast('Could not generate PDF. Please try again.', true);
+            } finally {
+                setSubmitLoading(false);
+            }
+        }
+
+        function copyHospitalAddress() {
+            const text = document.getElementById('hospitalAddressText').textContent.trim();
+            const area = document.createElement('textarea');
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(area);
+            showToast('Hospital address copied');
+        }
+
+        /* ==========================================================================
+           9. INITIALIZATION ON WINDOW LOAD
+           ========================================================================== */
+        window.onload = function() {
+            populateInternSelect();
+            renderExecutiveMembers();
+            syncAppUI();
+            navigateTo(appState.activeTab || 'home', appState.execSubtab || 'roster');
+
+            document.getElementById('execSearchInput').addEventListener('input', renderExecutiveMembers);
+            document.getElementById('internSearchInput').addEventListener('input', renderInternDirectory);
+            document.getElementById('togglePinnedOnlyBtn').addEventListener('click', () => {
+                showPinnedOnly = !showPinnedOnly;
+                renderInternDirectory();
+            });
+
+            document.getElementById('reqCategory').addEventListener('change', toggleMedicineBox);
+            document.getElementById('addMedicine').onclick = addMedicineRow;
+            document.getElementById('reqDepartment').addEventListener('change', handleDepartmentChange);
+            document.getElementById('reqNicu').addEventListener('change', () => { updateBedPrefixBadge(); updateLivePreview(); });
+            document.querySelectorAll('.gynae-pill').forEach(btn => btn.addEventListener('click', () => syncGynaePills(btn.dataset.gynaeSub)));
+            document.querySelectorAll('.sex-pill').forEach(btn => btn.addEventListener('click', () => { if (!btn.disabled) syncSexPills(btn.dataset.sex); }));
+
+            const summaryToggle = document.getElementById('mobileSummaryToggle');
+            const summaryDrawer = document.getElementById('mobileSummaryDrawer');
+            const summaryChevron = document.getElementById('mobileSummaryChevron');
+            summaryToggle.addEventListener('click', () => {
+                const isHidden = summaryDrawer.classList.toggle('hidden');
+                summaryChevron.classList.toggle('rotate-180', !isHidden);
+            });
+
+            const form = document.getElementById('requisitionForm');
+            form.addEventListener('input', () => { updateLivePreview(); persistDraftFromForm(); });
+            form.addEventListener('change', () => { updateLivePreview(); persistDraftFromForm(); });
+            form.addEventListener('reset', () => setTimeout(() => {
+                document.getElementById('medicineRows').innerHTML = '';
+                document.getElementById('reqNicu').checked = false;
+                syncGynaePills('Gynae');
+                syncSexPills('');
+                handleDepartmentChange();
+                toggleMedicineBox();
+                updateBedPrefixBadge();
+                updateLivePreview();
+                appState.draft = null;
+                saveAppState();
+                syncAppUI();
+            }));
+
+            // Restore draft if present
+            if (appState.draft) {
+                const d = appState.draft;
+                if (d.doctorName) document.getElementById('reqInternSelect').value = d.doctorName;
+                if (d.department) { document.getElementById('reqDepartment').value = d.department; handleDepartmentChange(); }
+                if (d.patientName) document.getElementById('reqPatientName').value = d.patientName;
+                if (d.regNo) document.getElementById('reqRegNo').value = d.regNo;
+                if (d.bedNo) document.getElementById('reqBedNo').value = d.bedNo;
+                if (d.age) document.getElementById('reqAge').value = d.age;
+                if (d.months) document.getElementById('reqAgeMonths').value = d.months;
+                if (d.days) document.getElementById('reqAgeDays').value = d.days;
+                if (d.sex) syncSexPills(d.sex);
+                if (d.category) { document.getElementById('reqCategory').value = d.category; toggleMedicineBox(); }
+                if (d.amount) document.getElementById('reqAmount').value = d.amount;
+                if (d.purpose) document.getElementById('reqPurpose').value = d.purpose;
+            }
+
+            const memberModal = document.getElementById('memberModal');
+            memberModal.addEventListener('click', (e) => { if (e.target === memberModal) closeMemberModal(); });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && memberModal.classList.contains('is-open')) {
+                    closeMemberModal();
+                }
+            });
+
+            updateBedPrefixBadge();
+            updateLivePreview();
+        };
+    </script>
+</body>
+</html>
